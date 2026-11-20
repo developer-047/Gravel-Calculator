@@ -550,7 +550,8 @@ Status 2026-11-11: implemented in `seo-research/PHASE-5-GEO.md`; uncommitted and
 - [x] All tables use semantic HTML table
 - [x] Fan-out queries answered on single pages (driveway page completed 2026-11-11)
 - [x] Vague statements replaced with specific data
-- [ ] Deploy + re-crawl (owner approval)
+- [x] Deployed in `b3d9257`; live parity verified 2026-11-19 (18/18 sitemap URLs, same 13 answer-first pages)
+- [ ] Re-crawl in Search Console and align the 13 changed pages' visible dates and `lastmod`
 
 ---
 
@@ -622,10 +623,16 @@ Every 30 days:
 These are targets, not guarantees. SEO compounds over time. Head term is 6-12 month play.
 
 ### Phase 6 Checklist
-- [ ] Weekly reports for 12+ consecutive weeks
-- [ ] Decision rules applied to 5+ queries
-- [ ] Content refreshed at least monthly
-- [ ] All KPIs tracked
+Status 2026-11-19: system prepared in `seo-research/PHASE-6-MEASUREMENT.md` and
+`seo-research/WEEKLY-REVIEW-LOG.md`; no GSC export was available, so no week is logged and no metric is claimed.
+Phase 6 is a running cadence, not a task that can be marked finished.
+- [~] Weekly reports for 12+ consecutive weeks — 12 weeks scheduled from 2026-11-23 (the 2026-11-16
+      start slipped, no export supplied), 0 completed
+- [ ] Decision rules applied to 5+ queries — blocked on a Search Console export
+- [~] Content refreshed at least monthly — protocol written, first cycle 2026-12-07, no refresh yet
+- [x] All KPIs tracked — definitions, baseline and targets recorded; stale figures labelled by date
+- [x] Measurement integrity test — sitemap `lastmod` valid and never future-dated
+- [x] Deployment parity verified 2026-11-19 — 18/18 live URLs 200, same 13 answer-first pages, titles match
 
 ---
 

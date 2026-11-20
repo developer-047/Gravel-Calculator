@@ -1,8 +1,81 @@
 # Project Memory — Pro Gravel Calculator
 
-Last refresh: 2026-11-11 (Phase 5 pass: answer-first passages on all 13 content pages, driveway
-fan-out sections, semantic-table audit, reference captions, GEO QA tests; 64 PASS)
+Last refresh: 2026-11-19 (Phase 6 deployment parity audit: Phase 5 verified live, 18/18 URLs,
+review cycle moved to 2026-11-23; 65 PASS)
 Active site root: `C:\Users\Abdullah\Documents\GitHub\Gravel-Calculator`
+
+## Session 2026-11-19 — Phase 6 deployment parity audit
+
+The next unblocked Phase 6 task was to prove the live host serves what the repo tests, before any GSC
+data is treated as a measure of the new pages. **Phase 5 is live.**
+
+### Result
+- **18/18** sitemap URLs return HTTP 200.
+- Exactly the same 13 content pages serve an `.answer-first` passage live as in the repo; the five
+  company/utility pages serve none.
+- Every page `<title>` matches the local file. No content differences found.
+- Live `analytics-config.js` still serves `G-5P009C37K2`; live sitemap has 18 URLs, max `lastmod`
+  2026-11-11.
+- Method: read `sitemap.xml`, fetch each URL, compare status + `.answer-first` count + `<title>` with
+  the local file. This proves content parity, **not** byte-for-byte identity or a rendered browser check.
+
+### Corrections to earlier notes
+- The Phase 5 deploy is **verified**, not "unverified". Memory, the Phase 5 checklist and the plan file
+  are corrected.
+- The system clock reads **2026-11-19**; the Phase 6 12-week cycle had been scheduled from 2026-11-16
+  and no review was logged, so the cycle now starts Monday **2026-11-23**. Recorded as a schedule slip,
+  not a missed data week.
+- Phase 5 content went live without bumping the visible "Last updated" dates or the sitemap `lastmod` for
+  the 13 changed pages (most still read 2026-11-01 or 2026-11-10). Logged as an open item for the next
+  content refresh; not silently rewritten.
+- `seo-research/driveway-cost-guide-view-source.html` (42 KB, saved 2026-11-14) is an untracked saved
+  page source, not mine and not a production asset; left untouched.
+
+### Tests
+- `npm test` **65 PASS, 0 FAIL** (35 engine + 30 static); `python tests/site-audit.py` PASS on 21 pages.
+- No site code changed in this audit.
+
+## Session 2026-11-11 — Phase 6: measurement system
+
+Phase 6 is ongoing, not a finished task. This pass built the measurement system, recorded only
+verifiable baselines, and left every GSC/analytics field explicitly unpopulated. Nothing was deployed
+and no report, ranking or traffic figure is claimed.
+
+### What the repo can and cannot measure (verified 2026-11-11)
+- **Measured:** 18 indexable pages (sitemap = indexable set), 18/18 `lastmod` dates, 35 engine +
+  30 static tests, site audit 21 pages, GA4 `G-5P009C37K2` consent-gated with GTM disabled.
+- **Implemented events:** `page_view`, `consent_update`, `faq_open`, `print_estimate`,
+  `calculator_complete` (8 surfaces), `pdf_download`, `quote_click`, `contact_submit`.
+- **Unknown, not zero:** impressions, clicks, CTR, average position, GSC indexed count, long-tail
+  positions, AI citations. The only GSC snapshot in the repo is owner-provided from 2026-11-03
+  (17 impressions, 0 clicks, position ≈35.9) and is stale.
+- **Contradiction found:** `SEO Prompt.md` says the GSC property is verified; earlier `memory.md`
+  text says verification is pending. Confirm with the owner before trusting any export.
+- **Contact delivery still unverified:** `contact-config.js` points at the Web3Forms endpoint but
+  `accessKey` is empty, so `contact_submit` records an attempt, not a delivered message.
+- **Backlinks/referring domains:** 0, because Phase 4 execution has not started (owner-side).
+
+### What was built
+- `seo-research/PHASE-6-MEASUREMENT.md`: instrument inventory, measurement rules, weekly routine,
+  weekly report template, decision-rule table with waiting periods, monthly cycle, KPI baseline vs
+  plan targets, owner-gated inputs and honest checklist status.
+- `seo-research/WEEKLY-REVIEW-LOG.md`: 12-week cycle from Monday 2026-11-16, status `scheduled`,
+  week-note template, decision log, monthly refresh log and export register. Empty cells are `—`,
+  defined as "not measured yet", never zero.
+- **New test** in `tests/static-qa.test.js`: every sitemap entry has a real `YYYY-MM-DD` `lastmod`
+  that is not in the future and a valid `changefreq` — data integrity for the refresh tracker.
+
+### Decisions recorded for future sessions
+- Page count is not performance: 18 of the plan's 20 Day-90 page target is met, and that is not
+  presented as ranking progress.
+- Dates are bumped only when content materially changes; no cosmetic freshness edits.
+- CTR is judged against the page's own 28-day median, not an invented benchmark.
+- A week with no export is logged `no data yet`; it is never skipped or back-filled.
+- Consent-gated analytics denominators are consented sessions only and are never compared with GSC clicks.
+
+### Tests
+- `npm test` **65 PASS, 0 FAIL** (35 engine + 30 static); `python tests/site-audit.py` PASS on 21 pages.
+- No deploy, no commit.
 
 ## Session 2026-11-11 — Phase 5: GEO and AI visibility
 
@@ -278,14 +351,26 @@ not just locally:
 - `tests/site-audit.py` now checks iframe/image/script targets and absolute OG/Twitter metadata; `npm test` 35 engine + 20 static pass, site audit passes.
 
 ## Current phase
-Phase 5 — GEO and AI visibility. **Implemented and verified locally on 2026-11-11; deploy is
-unapproved, so none of it is live.**
-Tasks 5-1 to 5-5 are complete in code: answer-first passages on all 13 content pages, the driveway
-fan-out (cubic yards, yards-to-tons, delivery), semantic-table audit and reference captions, and
-vague reference copy replaced with figures. Four Phase 5 tests guard the work.
-Phase 4 remains complete as preparation but its execution side is still owner-gated: 0 emails,
-0 backlinks, 0 brand profiles, 0 community posts. Calculator math is unchanged and the homepage
-default is still `0.93 yd³ / 1.31 short tons / 53 bags`.
+Phase 6 — measurement, iteration and scale. **The system is built (2026-11-11); the phase itself is
+ongoing and has no data yet.**
+`seo-research/PHASE-6-MEASUREMENT.md` defines the routine, templates, decision rules, KPI baseline and
+the 2026-11-19 deployment parity audit; `seo-research/WEEKLY-REVIEW-LOG.md` holds 12 weeks from
+**2026-11-23** (the 2026-11-16 start slipped because no export was supplied). 0 weeks are logged
+because no GSC export exists here. Phase 5 is committed as `b3d9257 phase 5` and **verified live on
+2026-11-19** (18/18 URLs, content parity). Phase 4 execution stays owner-gated (0 emails, 0 backlinks,
+0 profiles).
+Measured baseline: 18 indexable pages, 65 tests, 0 referring domains. Every GSC figure is unknown, not
+zero; the last known snapshot (17 impressions, 0 clicks, position ≈35.9) is from 2026-11-03.
+Calculator math is unchanged and the homepage default is still `0.93 yd³ / 1.31 short tons / 53 bags`.
+
+## Phase 6 checklist
+- [~] 6-1/6-2 Weekly GSC review + report: routine and template ready, 12 weeks scheduled from
+      2026-11-23, 0 logged
+- [ ] 6-3 Decision rules applied to 5+ queries: blocked on a GSC export
+- [~] 6-4 Monthly content refresh: protocol ready, first cycle 2026-12-07, none performed yet
+- [x] 6-5 KPI definitions, baseline and targets tracked with dates and sources
+- [x] Measurement integrity test: sitemap `lastmod` valid and never future-dated
+- [x] Deployment parity verified 2026-11-19: 18/18 live URLs 200, same 13 answer-first pages, titles match
 
 ## Result logged 2026-11-09 (Phase 3 subpage cluster)
 - Subpage calculator cluster wired with `/calculator-engine.js` and `/subpage-calculator.js`:
@@ -343,7 +428,7 @@ default is still `0.93 yd³ / 1.31 short tons / 53 bags`.
    suppliers, citations, prices or reviews.
 4. Keep the citation surface intact: the three table anchors and the "Cite this" blocks are the
    deep links outreach offers, so do not rename them without updating `seo-research/` and the tests.
-5. After any HTML/CSS/JS change: `npm run build:css && npm test` (expect 35 engine + 29 static) and
+5. After any HTML/CSS/JS change: `npm run build:css && npm test` (expect 35 engine + 30 static) and
    `python tests/site-audit.py` (expect 21 pages, no errors).
 7. Keep the `.answer-first` passage on every content page: the passage must precede the first H2 and
    carry an answer, a formula and a figure. `tests/static-qa.test.js` asserts all three, and the
@@ -357,7 +442,8 @@ default is still `0.93 yd³ / 1.31 short tons / 53 bags`.
       price index carry `<caption>`
 - [x] 5-4 Fan-out: the driveway page answers cubic yards, yards→tons, depth, material and delivery cost
 - [x] 5-5 Fact density: vague reference/lead copy replaced with figures, no new sources
-- [ ] Deploy + re-crawl: uncommitted and not live (owner approval)
+- [x] Deployed: committed `b3d9257`, live parity verified 2026-11-19 (18/18 URLs, same 13 pages)
+- [ ] Re-crawl in GSC + align the 13 changed pages' visible dates and `lastmod`
 - [ ] AI citation measurement: needs the Phase 6 GSC/analytics window; no AI citation is claimed
 
 ## Phase 4 checklist
@@ -434,7 +520,7 @@ default is still `0.93 yd³ / 1.31 short tons / 53 bags`.
 
 ## Verified earlier
 - Phase 2 Tasks 2-1 through 2-10 treated as verified, including browser check of cost estimator, bag sizes/pallets, share URL, PDF order sheet.
-- `npm test` **64 PASS, 0 FAIL** (35 engine + 29 static); `python tests/site-audit.py` PASS on 21 pages.
+- `npm test` **65 PASS, 0 FAIL** (35 engine + 30 static); `python tests/site-audit.py` PASS on 21 pages.
 
 ## Pending
 - Phase 4 execution, all owner-side: send AlternativeTo (4-2); work the 69-domain list (4-3); send the
@@ -446,9 +532,13 @@ default is still `0.93 yd³ / 1.31 short tons / 53 bags`.
   coverage after 7 days.
 - Contact-form delivery endpoint/email.
 - Phase 2 Task 2-11 cross-browser/responsive-width matrix still open in the plan if it gets picked up again.
-- Phase 5 deploy: the 13 content pages, `tailwind.css`, `tests/static-qa.test.js`, `memory.md`,
-  `SEO Prompt - 2.md` and `seo-research/PHASE-5-GEO.md` are uncommitted and not live. A browser
-  pass was not run because no visual check was requested.
+- Phase 5 is committed as `b3d9257 phase 5` and **live** (parity verified 2026-11-19). Still open: no
+  browser/visual pass was run, and the 13 changed pages kept their old visible dates and sitemap
+  `lastmod` (2026-11-01/11-10) — align both in the next content-refresh pass, not by a cosmetic bump.
+- Phase 6 data (owner): GSC verification plus Queries/Pages/Countries/Devices/Links CSV exports, GA4
+  access, and the Web3Forms access key. Until then the weekly log stays `no data yet`.
+- Phase 6 ambiguity to resolve: `SEO Prompt.md` says GSC is verified while earlier notes here said
+  pending — confirm which is true before the first review.
 
 ## Local run notes
 - Local dev command used earlier: `npm run dev` (python static server on `127.0.0.1:4173`).
@@ -473,9 +563,9 @@ default is still `0.93 yd³ / 1.31 short tons / 53 bags`.
   deleted after use — do not reintroduce them.
 - Public client IDs (`GTM-…`, `G-…`, Formspree/Web3Forms endpoints/access keys) are visible to every visitor and are safe to commit.
 - Private API secrets do **not** belong in client-side config; use a serverless function and environment variables instead.
-- Phase 5 (2026-11-11) is uncommitted and not live: the 13 content pages, `tests/static-qa.test.js`,
-  `tailwind.css`, `memory.md`, `SEO Prompt - 2.md` and new `seo-research/PHASE-5-GEO.md`.
-  `git status` also shows pre-existing uncommitted edits from earlier sessions (`about.html`,
-  `contact.html`, `subpage-calculator.js`); those were not part of this pass and were left untouched.
-  No commit, push or deploy was performed.
+- Phase 5 is committed as `b3d9257 phase 5` (owner commit, 20 files) and **verified live on 2026-11-19**:
+  18/18 sitemap URLs return 200, the same 13 content pages serve `.answer-first`, and every title matches.
+  The commit also carried pre-existing edits to `about.html`, `contact.html` and `subpage-calculator.js`.
+- Phase 6 (2026-11-11) adds no production code: two `seo-research/` documents, one test, and updates
+  to `memory.md` and `SEO Prompt - 2.md`. These are uncommitted.
 - Future commit/push/deploy actions still require explicit owner approval.

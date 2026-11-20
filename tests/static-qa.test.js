@@ -756,6 +756,34 @@ test('share URL state round-trips with allowances, bag sizes and cost fields', (
 // Summary
 // ---------------------------------------------------------------------------
 
+// ---------------------------------------------------------------------------
+// Phase 6 measurement integrity
+// ---------------------------------------------------------------------------
+
+test('sitemap lastmod dates are real, dated and never in the future', () => {
+    const sitemap = read('sitemap.xml');
+    const blocks = sitemap.match(/<url\b[\s\S]*?<\/url>/gi) || [];
+    assert.ok(blocks.length > 0, 'sitemap has no <url> entries');
+
+    const today = new Date().toISOString().slice(0, 10);
+    const frequencies = ['always', 'hourly', 'daily', 'weekly', 'monthly', 'yearly', 'never'];
+
+    blocks.forEach((block) => {
+        const loc = (block.match(/<loc>([^<]+)<\/loc>/i) || [])[1] || 'sitemap entry';
+        const lastmod = (block.match(/<lastmod>([^<]+)<\/lastmod>/i) || [])[1];
+
+        assert.ok(lastmod, loc + ': missing <lastmod>');
+        assert.ok(/^\d{4}-\d{2}-\d{2}$/.test(lastmod), loc + ': lastmod must be YYYY-MM-DD, found ' + lastmod);
+        assert.ok(!Number.isNaN(Date.parse(lastmod)), loc + ': lastmod is not a real date');
+        assert.ok(lastmod <= today, loc + ': lastmod ' + lastmod + ' is in the future (today ' + today + ')');
+
+        const frequency = (block.match(/<changefreq>([^<]+)<\/changefreq>/i) || [])[1];
+        if (frequency) {
+            assert.ok(frequencies.indexOf(frequency) >= 0, loc + ': invalid changefreq ' + frequency);
+        }
+    });
+});
+
 console.log('\n' + passed + ' passed, ' + failed + ' failed');
 
 if (failed > 0) {
