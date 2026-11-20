@@ -4,6 +4,10 @@
 Options -MultiViews
 RewriteEngine On
 
+# The bare-host homepage lands on the www homepage in one hop, not two.
+RewriteCond %{HTTP_HOST} ^progravelcalculator\.online$ [NC]
+RewriteRule ^index\.html$ https://www.progravelcalculator.online/ [R=301,L]
+
 # Force the canonical www host and HTTPS.
 RewriteCond %{HTTPS} !=on [OR]
 RewriteCond %{HTTP_HOST} ^progravelcalculator\.online$ [NC]

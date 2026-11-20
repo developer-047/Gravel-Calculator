@@ -2,6 +2,8 @@
 # Format: /old-path  /new-path  301
 
 # One canonical host and one canonical homepage URL.
+# The bare-host homepage goes straight to the www homepage in one hop.
+https://progravelcalculator.online/index.html  https://www.progravelcalculator.online/  301!
 https://progravelcalculator.online/*  https://www.progravelcalculator.online/:splat  301!
 /index.html  /  301!
 

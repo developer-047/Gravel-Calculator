@@ -55,7 +55,17 @@
       ]
     }
     </script>
-  </head>
+      <!-- Organization Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Pro Gravel Calculator",
+      "url": "https://www.progravelcalculator.online/",
+      "logo": "https://www.progravelcalculator.online/icon-512.png"
+    }
+    </script>
+</head>
   <body class="bg-slate-50 min-h-screen flex flex-col">
     <a href="#main-content" class="skip-link">Skip to main content</a>
 
@@ -84,6 +94,15 @@
     </header>
 
     <main id="main-content" class="flex-grow container mx-auto px-4 py-10 md:py-14">
+<div class="mb-3">
+    <nav class="text-xs text-slate-500" aria-label="Breadcrumb">
+        <ol class="flex flex-wrap items-center gap-1">
+            <li><a href="/" class="underline underline-offset-2 hover:text-blue-700">Home</a></li>
+            <li aria-hidden="true" class="text-slate-400">/</li>
+            <li><span aria-current="page">Privacy Policy</span></li>
+        </ol>
+    </nav>
+</div>
       <nav class="max-w-3xl mx-auto mb-6 text-sm text-slate-600" aria-label="Breadcrumb">
         <ol class="flex flex-wrap items-center gap-2">
           <li><a href="/" class="hover:text-blue-700 underline underline-offset-2">Home</a></li>
@@ -94,7 +113,7 @@
 
       <article class="max-w-3xl mx-auto bg-white p-7 md:p-12 rounded-2xl shadow-sm border border-slate-200 prose prose-slate prose-lg">
         <h1 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Privacy Policy</h1>
-        <p class="text-sm text-slate-600"><time datetime="2026-11-10">Last updated: November 10, 2026</time></p>
+        <p class="text-sm text-slate-600"><time datetime="2026-11-20">Last updated: November 20, 2026</time></p>
 
         <p>
           This policy explains what Pro Gravel Calculator collects, why, and the choices you have. It covers the calculator, the guides and the contact page at <strong>progravelcalculator.online</strong>.
@@ -132,7 +151,7 @@
           When you accept, the Google Analytics 4 tag loads so we can understand which pages and calculator features are useful. You can change your choice at any time using the <button type="button" class="underline underline-offset-2 font-medium text-blue-700" data-open-consent>Cookie settings</button> control. Turning analytics off stops the tag from receiving further events on that page.
         </p>
         <p>
-          Once enabled, Google Analytics may collect page views, approximate location (derived from IP address), device and browser information, referral source, and interactions such as calculator completion, print, share and outbound quote clicks. We do not send names, email addresses, phone numbers or the dimensions you enter to analytics. Google states that Google Analytics 4 does not log or store individual IP addresses; see <a href="https://support.google.com/analytics/answer/12017362" rel="noopener">Google's Analytics data collection explanation</a>.
+          Once enabled, Google Analytics may collect page views, approximate location (derived from IP address), device and browser information, referral source, and interactions such as calculator completion, print, share and outbound quote clicks. We do not send names, email addresses, phone numbers or the dimensions you enter to analytics. Google states that Google Analytics 4 does not log or store individual IP addresses; see <a href="https://support.google.com/analytics/answer/12017362" rel="noopener" target="_blank">Google's Analytics data collection explanation</a>.
         </p>
         <p>
           The reports we see are aggregated or pseudonymised. They are not anonymous in the strict sense, because Google may still process identifiers such as cookie IDs and truncated IP addresses.
@@ -162,13 +181,13 @@
 
         <h2 id="advertising">Advertising</h2>
         <p>
-          We do not currently display third-party ads, and no advertising script is installed. If Google advertising is enabled, Google and its advertising partners use cookies or similar technologies for ad delivery, measurement and fraud prevention, and for personalised ads where consent allows. You can review or change ad personalisation at <a href="https://www.google.com/settings/ads" rel="noopener">Google Ads Settings</a>. You can also opt out of a third-party vendor's use of cookies for personalised advertising at <a href="https://www.aboutads.info/choices/" rel="noopener">aboutads.info</a>. Read more about <a href="https://policies.google.com/technologies/ads" rel="noopener">how Google uses cookies in advertising</a>. The presence of an <code>ads.txt</code> file does not mean ads are live.
+          We do not currently display third-party ads, and no advertising script is installed. If Google advertising is enabled, Google and its advertising partners use cookies or similar technologies for ad delivery, measurement and fraud prevention, and for personalised ads where consent allows. You can review or change ad personalisation at <a href="https://www.google.com/settings/ads" rel="noopener" target="_blank">Google Ads Settings</a>. You can also opt out of a third-party vendor's use of cookies for personalised advertising at <a href="https://www.aboutads.info/choices/" rel="noopener" target="_blank">aboutads.info</a>. Read more about <a href="https://policies.google.com/technologies/ads" rel="noopener" target="_blank">how Google uses cookies in advertising</a>. The presence of an <code>ads.txt</code> file does not mean ads are live.
         </p>
 
         <h2 id="third-parties">Service providers</h2>
         <ul>
           <li><strong>Vercel</strong> hosts the site and processes standard server logs such as IP address, request time and user agent for security and reliability.</li>
-          <li><strong>Web3Forms</strong> processes contact-form submissions and forwards them to the site owner's inbox. Its handling is governed by the <a href="https://web3forms.com/privacy" rel="noopener">Web3Forms privacy policy</a>.</li>
+          <li><strong>Web3Forms</strong> processes contact-form submissions and forwards them to the site owner's inbox. Its handling is governed by the <a href="https://web3forms.com/privacy" rel="noopener" target="_blank">Web3Forms privacy policy</a>.</li>
           <li><strong>Google Analytics</strong> processes analytics data only after consent, under Google's terms and privacy policy.</li>
           <li><strong>cdnjs (Cloudflare)</strong> delivers the optional PDF library when you press <strong>Save PDF</strong>. That request is made only when you use the feature.</li>
         </ul>
@@ -217,40 +236,44 @@
     </main>
 
     <footer class="bg-white border-t border-slate-200 mt-16">
-      <div class="max-w-7xl mx-auto px-6 py-10">
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 text-center sm:text-left">
-          <div>
-            <p class="font-bold text-slate-900 mb-3">Pro Gravel Calculator</p>
+    <div class="max-w-7xl mx-auto px-6 py-10">
+        <div class="text-center sm:text-left">
+            <p class="font-bold text-slate-900 mb-2">Pro Gravel Calculator</p>
             <p class="text-sm text-slate-600">Free, transparent material estimation for gravel, sand and stone.</p>
-          </div>
-          <div>
-            <h2 class="font-bold text-slate-900 mb-3">Calculators &amp; guides</h2>
-            <ul class="space-y-2 text-sm">
-              <li><a href="/" class="text-slate-600 hover:text-blue-700">Gravel calculator</a></li>
-              <li><a href="/best-gravel-types.html" class="text-slate-600 hover:text-blue-700">Gravel types</a></li>
-              <li><a href="/driveway-cost-guide.html" class="text-slate-600 hover:text-blue-700">Driveway cost guide</a></li>
+        </div>
+        <div class="mt-8">
+            <h2 class="font-bold text-slate-900 mb-3">Calculators</h2>
+            <ul class="grid grid-cols-2 sm:grid-cols-4 gap-x-4 gap-y-2 text-sm">
+            <li><a href="/" class="text-slate-600 hover:text-blue-700">Gravel calculator</a></li>
+            <li><a href="/french-drain-gravel-calculator/" class="text-slate-600 hover:text-blue-700">French drain gravel</a></li>
+            <li><a href="/gravel-bag-calculator/" class="text-slate-600 hover:text-blue-700">Gravel bags</a></li>
+            <li><a href="/pea-gravel-calculator/" class="text-slate-600 hover:text-blue-700">Pea gravel</a></li>
+            <li><a href="/gravel-calculator-tons/" class="text-slate-600 hover:text-blue-700">Gravel in tons</a></li>
+            <li><a href="/crushed-stone-calculator/" class="text-slate-600 hover:text-blue-700">Crushed stone</a></li>
+            <li><a href="/driveway-gravel-calculator/" class="text-slate-600 hover:text-blue-700">Driveway gravel</a></li>
+            <li><a href="/gravel-cost-calculator/" class="text-slate-600 hover:text-blue-700">Gravel cost</a></li>
             </ul>
-          </div>
-          <div>
-            <h2 class="font-bold text-slate-900 mb-3">Company</h2>
-            <ul class="space-y-2 text-sm">
-              <li><a href="/about.html" class="text-slate-600 hover:text-blue-700">About &amp; method</a></li>
-              <li><a href="/contact.html" class="text-slate-600 hover:text-blue-700">Contact</a></li>
+        </div>
+        <div class="mt-8">
+            <h2 class="font-bold text-slate-900 mb-3">Guides &amp; company</h2>
+            <ul class="grid grid-cols-2 sm:grid-cols-4 gap-x-4 gap-y-2 text-sm">
+            <li><a href="/best-gravel-types.html" class="text-slate-600 hover:text-blue-700">Gravel types</a></li>
+            <li><a href="/driveway-cost-guide.html" class="text-slate-600 hover:text-blue-700">Driveway cost guide</a></li>
+            <li><a href="/gravel-density-chart.html" class="text-slate-600 hover:text-blue-700">Gravel density chart</a></li>
+            <li><a href="/gravel-price-index-2026.html" class="text-slate-600 hover:text-blue-700">Gravel price index 2026</a></li>
+            <li><a href="/french-drain-stone-guide.html" class="text-slate-600 hover:text-blue-700">French drain stone guide</a></li>
+            <li><a href="/embed.html" class="text-slate-600 hover:text-blue-700">Embed the calculator</a></li>
+            <li><a href="/about.html" class="text-slate-600 hover:text-blue-700">About &amp; method</a></li>
+            <li><a href="/contact.html" class="text-slate-600 hover:text-blue-700">Contact</a></li>
+            <li><a href="/privacy.html" class="text-slate-600 hover:text-blue-700">Privacy policy</a></li>
+            <li><a href="/terms.html" class="text-slate-600 hover:text-blue-700">Terms of service</a></li>
+            <li><button type="button" class="text-slate-600 hover:text-blue-700" data-open-consent>Cookie settings</button></li>
             </ul>
-          </div>
-          <div>
-            <h2 class="font-bold text-slate-900 mb-3">Legal</h2>
-            <ul class="space-y-2 text-sm">
-              <li><a href="/privacy.html" class="text-slate-600 hover:text-blue-700">Privacy policy</a></li>
-              <li><a href="/terms.html" class="text-slate-600 hover:text-blue-700">Terms of service</a></li>
-              <li><button type="button" class="text-slate-600 hover:text-blue-700" data-open-consent>Cookie settings</button></li>
-            </ul>
-          </div>
         </div>
         <div class="text-center text-xs text-slate-600 mt-8 border-t border-slate-100 pt-6">
-          © 2026 Pro Gravel Calculator. All rights reserved. Independent tool — not a quarry or contractor.
+            © 2026 Pro Gravel Calculator. All rights reserved. Independent tool — not a quarry or contractor.
         </div>
-      </div>
-    </footer>
+    </div>
+</footer>
   </body>
 </html>

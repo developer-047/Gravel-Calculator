@@ -187,7 +187,7 @@ else:
             errors.append(f"sitemap: URL requires a redirect: {loc_text}")
 
 for page, canonical in canonical_by_file.items():
-    if canonical not in sitemap_urls and page.name != "embed.html":
+    if canonical not in sitemap_urls:
         soup = BeautifulSoup(page.read_text(encoding="utf-8"), "html.parser")
         robots = soup.find("meta", attrs={"name": "robots"})
         if not robots or "noindex" not in (robots.get("content") or "").lower():
