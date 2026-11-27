@@ -10,3 +10,7 @@ package-lock.json
 tailwind.config.js
 .gitignore
 tests/
+.htaccess
+_redirects
+agent/
+.freebuff/

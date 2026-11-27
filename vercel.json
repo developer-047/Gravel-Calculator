@@ -29,6 +29,11 @@
       "permanent": true
     },
     {
+      "source": "/(.*)/index.html",
+      "destination": "/$1/",
+      "permanent": true
+    },
+    {
       "source": "/best-gravel-types-2026.html",
       "destination": "/best-gravel-types.html",
       "permanent": true
@@ -57,6 +62,10 @@
           "value": "nosniff"
         },
         {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
           "key": "Referrer-Policy",
           "value": "strict-origin-when-cross-origin"
         },
@@ -67,15 +76,6 @@
         {
           "key": "Strict-Transport-Security",
           "value": "max-age=63072000; includeSubDomains"
-        }
-      ]
-    },
-    {
-      "source": "/((?!gravel-calculator-widget\\.html).*)",
-      "headers": [
-        {
-          "key": "X-Frame-Options",
-          "value": "SAMEORIGIN"
         }
       ]
     },

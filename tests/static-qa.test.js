@@ -492,13 +492,8 @@ test('the embeddable widget is noindex, engine-driven and framable by third part
     assert.ok(csp, 'the widget route needs a Content-Security-Policy header');
     assert.ok(/frame-ancestors\s+\*/.test(csp.value), 'the widget needs frame-ancestors * so other sites can frame it');
 
-    assert.ok(
-        !widgetRule.headers.some((header) => header.key.toLowerCase() === 'x-frame-options'),
-        'the widget must not send X-Frame-Options: third-party sites frame it'
-    );
-
-    const catchAll = (vercel.headers || []).find((rule) => rule.source === '/((?!gravel-calculator-widget\\.html).*)');
-    assert.ok(catchAll, 'vercel.json lost its site-wide header rule (which must exclude the widget)');
+    const catchAll = (vercel.headers || []).find((rule) => rule.source === '/(.*)');
+    assert.ok(catchAll, 'vercel.json lost its site-wide header rule');
     assert.ok(
         catchAll.headers.some((header) => header.key === 'X-Frame-Options' && header.value === 'SAMEORIGIN'),
         'every other route must keep X-Frame-Options: SAMEORIGIN'

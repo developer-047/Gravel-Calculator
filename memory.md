@@ -1,8 +1,59 @@
 # Project Memory — Pro Gravel Calculator
 
-Last refresh: 2026-11-19 (Phase 6 deployment parity audit: Phase 5 verified live, 18/18 URLs,
-review cycle moved to 2026-11-23; 65 PASS)
+Last refresh: 2026-11-28 (Tier A link consistency pass: one 5-link nav and 18-link footer on
+all 20 non-widget pages, contextual calculator links, nested index.html redirects; 65 PASS)
 Active site root: `C:\Users\Abdullah\Documents\GitHub\Gravel-Calculator`
+
+## Session 2026-11-28 — Tier A link consistency pass
+
+Stage 2 of the link audit, Tier A only. No URL was deleted or renamed and no `.html` URL changed.
+This pass is committed locally and **not deployed**.
+
+### What changed
+- **One nav, one footer.** All 20 non-widget pages now carry the same five-link header nav
+  (`/`, Gravel Types, Driveway Cost, About, Contact) and the same 18-link footer. The footer
+  moved outside `<main>` on the seven calculator pages. The widget keeps no nav/footer.
+- **Landmarks.** The three reference pages (`gravel-density-chart.html`,
+  `gravel-price-index-2026.html`, `french-drain-stone-guide.html`) gained a skip link and
+  `<main id="main-content">`; their visible breadcrumbs now sit inside main.
+- **Breadcrumbs.** 16 content pages carry a visible breadcrumb whose names match the existing
+  `BreadcrumbList` JSON-LD. The homepage's one-item BreadcrumbList was removed; a single Home
+  item is not a breadcrumb trail.
+- **Contextual links (Appendix B).** Added body links, not just footer links:
+  best-gravel-types → pea/crushed/driveway calculators; driveway-cost-guide →
+  driveway-gravel/cost; driveway-gravel → cost/types; tons → driveway-gravel/cost;
+  crushed → driveway-gravel; bag → pea; density → pea/driveway.
+- **Redirects.** `/(.*)/index.html` → `/$1/` in `vercel.json`, `_redirects` and `.htaccess`, so
+  `/pea-gravel-calculator/index.html` reaches the canonical directory URL in one hop. The
+  bare-host `/index.html` rule now lands directly on `https://www.../`. `trailingSlash: true`
+  is unchanged.
+- **Hygiene.** `index.html` loads `/script.js` root-relative; the print project link has
+  `rel="noopener"`; `.vercelignore` now excludes `.htaccess` and `_redirects` (both were
+  publicly readable on the host).
+- **Reverted two out-of-scope edits from `24570e0`.** `embed.html` is indexable again and is
+  restored to `sitemap.xml` and `llms.txt` (18 URLs, matching the documented baseline). The
+  site-wide `X-Frame-Options: SAMEORIGIN` rule is back; the widget still gets
+  `frame-ancestors *`, which supersedes XFO in CSP-supporting browsers, as recorded in the
+  Phase 4 notes. The negative-lookahead Vercel source was removed because Vercel `source`
+  patterns are path-to-regexp, not arbitrary regex.
+
+### Verification
+- `npm test`: **65 PASS, 0 FAIL** (35 engine + 30 static).
+- `python tests/site-audit.py`: **PASS**, 21 pages, no errors.
+- Local checks: 20/20 pages have the exact 5 nav links and 18 footer links; footer is outside
+  `<main>` everywhere; 3 reference pages have skip link + main; 18/18 sitemap URLs match
+  canonicals; exactly 3 noindex pages (`404`, `thankyou`, widget); all internal links/anchors
+  resolve; all external `target="_blank"` links have `rel="noopener"`.
+- Not verified: live redirects, because this pass is not deployed.
+
+### Still open (owner)
+- Vercel dashboard: apex → www is a **307** in production; set it to **308** there. The repo
+  rule already says `permanent: true` but is not the rule firing.
+- `contact-config.js` still has an empty `accessKey`, so contact delivery is unproven.
+- Homepage still links `/best-gravel-types.html` six times; trimming was not approved.
+- `thankyou.html` is still orphaned and noindex; `sameAs`/visible-breadcrumb extras were not
+  requested.
+- HomeAdvisor source link may redirect to Angi; no replacement was made without a decision.
 
 ## Session 2026-11-19 — Phase 6 deployment parity audit
 

@@ -17,6 +17,10 @@ RewriteRule ^ https://www.progravelcalculator.online%{REQUEST_URI} [R=301,L]
 RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
 RewriteRule ^index\.html$ / [R=301,L]
 
+# Nested index.html URLs go to the directory URL in one hop.
+RewriteCond %{THE_REQUEST} \s/+(.+)/index\.html[\s?] [NC]
+RewriteRule ^(.+)/index\.html$ /$1/ [R=301,L]
+
 # Retired article URLs
 RewriteRule ^best-gravel-types-2026\.html$ /best-gravel-types.html [R=301,L]
 RewriteRule ^driveway-cost-2026\.html$     /driveway-cost-guide.html [R=301,L]

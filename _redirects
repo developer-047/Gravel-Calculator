@@ -6,6 +6,7 @@
 https://progravelcalculator.online/index.html  https://www.progravelcalculator.online/  301!
 https://progravelcalculator.online/*  https://www.progravelcalculator.online/:splat  301!
 /index.html  /  301!
+/*/index.html  /:splat/  301!
 
 # Retired article URLs
 /best-gravel-types-2026.html  /best-gravel-types.html  301

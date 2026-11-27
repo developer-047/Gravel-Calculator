@@ -21,6 +21,10 @@
 - [Best Gravel Types Guide](https://www.progravelcalculator.online/best-gravel-types.html): Aggregate types including pea gravel, crushed stone (#57, #411), river rock, and decomposed granite, with density tables, coverage rates, and project selection guidance.
 - [Gravel Driveway Cost Guide](https://www.progravelcalculator.online/driveway-cost-guide.html): Cost guide for gravel driveway projects covering DIY materials, delivery fees, site preparation, grading, and contractor installation.
 
+## Tools for Site Owners
+
+- [Embeddable Gravel Calculator](https://www.progravelcalculator.online/embed.html): Installation instructions and iframe code for embedding the calculator on another website, with the attribution requirement.
+
 ## Methodology & Company Information
 
 - [About & Calculation Methodology](https://www.progravelcalculator.online/about.html): Documentation of geometric formulas, bulk density figures (pea gravel: 105 lb/ft³, crushed stone: 100 lb/ft³, sand: 110 lb/ft³, river rock: 108 lb/ft³), waste factor recommendations, and engineering sources.
